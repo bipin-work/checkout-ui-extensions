@@ -16,8 +16,26 @@ type = "ui_extension"
 # https://shopify.dev/docs/api/checkout-ui-extensions/unstable/extension-targets-overview
 
 [[extensions.targeting]]
-module = "./src/Checkout.tsx"
+module = "./src/OrderSummary.tsx"
 target = "purchase.checkout.block.render"
+
+[[extensions]]
+name = "checkout-product-listing"
+handle = "checkout-product-listing"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/ProductListing.tsx"
+target = "purchase.checkout.cart-line-list.render-after"
+
+[[extensions]]
+name = "checkout-shipping-details"
+handle = "checkout-shipping-details"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/ShippingDetails.tsx"
+target = "purchase.checkout.delivery-address.render-after"
 
 [extensions.capabilities]
 # Gives your extension access to directly query Shopify’s storefront API.
